@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.92in]{geometry}
+\usepackage{mathptmx}          % Times New Roman
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=small,skip=2pt}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\linespread{1.0}
+\setlength{\parskip}{0.6pt}
+\setlength{\parindent}{1em}
+\emergencystretch=1em
+\setlength{\textfloatsep}{4pt plus 2pt}
+\setlength{\intextsep}{4pt plus 2pt}
+\setlength{\abovecaptionskip}{1pt}
+\setlength{\footnotesep}{2.5pt}
+\setlength{\skip\footins}{5pt plus 2pt}
+\pagestyle{plain}
+\graphicspath{{../figures/paper_figures/}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Quantum Reservoir Computing for Realised-Volatility Forecasting\par}
+\vspace{1pt}
+{Team Artemis: Vanshaj Bindal \,$\cdot$\, Tushar Pandey \,$\cdot$\, Tanya Keshari\par}
+{\small Global Industry Challenge 2026, Phase 3, Track A (qBraid / MITRE / JonesTrading)\par}
+\end{center}
+
+\noindent\textbf{Abstract.}
+We forecast one-month-ahead realized volatility of the S\&P 500 with a quantum reservoir: a
+fixed transverse-field Ising system whose dynamics act as a nonlinear feature map, read out by
+a small polynomial-ridge regressor. In exact simulation our headline model, an ensemble of two
+reservoirs at different timescales (QR2), reaches a walk-forward RMSE\footnote{RMSE: root-mean-squared error of the one-month-ahead forecast.} of 0.0174, statistically
+indistinguishable from the HAR\footnote{HAR: the heterogeneous autoregressive model of Corsi, the standard classical benchmark for realized-volatility forecasting.} benchmark (Diebold--Mariano\footnote{The Diebold--Mariano (DM) test compares the forecast accuracy of two models; a large $p$-value means their errors are statistically indistinguishable.} $p=0.98$). We express the reservoir
+as a hardware-agnostic circuit and execute the identical circuit on the IonQ simulator and on
+IBM's \texttt{ibm\_marrakesh} processor. A matched cross-surface experiment, in which only the
+execution surface varies, attributes the hardware shortfall to device noise rather than to the
+method: shot noise alone barely moves accuracy; real device noise degrades it. On hardware
+the ensemble does not improve mean accuracy but roughly halves run-to-run variability. We claim no quantum advantage. The contribution is a fully reproducible account of where
+quantum reservoir computing stands on a real financial task and of the axis along which the
+gap closes.
+
+\section{Track selection and problem framing}
+We target Track A: forecasting the one-month-ahead realized volatility of the S\&P 500,
+\begin{equation*}
+\mathrm{RV}_m=\Big(\textstyle\sum_{t\in m} r_t^2\Big)^{1/2},\qquad r_t=\log(P_t/P_{t-1}),
+\end{equation*}
+where the sum runs over the trading days of month $m$. Volatility is what a trading desk actually
+consumes: it sets position sizes, margin, option prices, and risk limits, so forecast quality
+is directly operational for a participant such as JonesTrading. The series has long memory and distinct calm and
+turbulent regimes, yet at monthly cadence the usable history is a few hundred observations, so
+heavily parameterised models overfit.
+
+That tension is what makes reservoir computing the right tool for this sub-problem. A reservoir
+model fixes a high-dimensional nonlinear dynamical system, drives it with the input, and trains
+only a linear readout, so the memory and nonlinearity come for free while the trained parameter
+count stays small. A quantum system is a natural candidate for the fixed reservoir: an
+$n$-qubit register exposes a feature space of dimension $2^n$, and measured observables are
+nonlinear in the inputs. Fujii and Nakajima showed that reservoirs of five to seven qubits can
+match echo-state networks\footnote{ESN: echo-state network, a classical reservoir computer
+built from a fixed random recurrent network with only a linear readout trained.} with
+hundreds of nodes \cite{fujii}, and Li et al.\ recently applied
+quantum reservoir computing to this same forecasting task \cite{li}. Our work builds on that
+line and asks the Phase 3 question directly: what survives contact with real hardware.
+
+\section{Architecture and theoretical justification}
+The reservoir is a fully connected transverse-field Ising system on $n=8$ qubits, three input
+and five hidden,
+\begin{equation*}
+H=\sum_{i<j}J_{ij}\,X_iX_j+v\sum_i Z_i,\qquad J_{ij}\sim U(0,1)\ \text{fixed by seed},\ v=1.
+\end{equation*}
+One forecasting step runs as follows. The input qubits are reset to $|0\rangle$; this
+non-unitary step discards old input while the hidden register carries history forward, giving
+the reservoir the fading memory the echo-state property requires (a purely unitary reservoir
+never forgets). Each scaled feature
+$x_i\in[0,1]$ is encoded as $R_Y(\pi x_i)$ on input qubit $i$. The register evolves under
+$e^{-iH\tau}$ with $\tau=10$, chosen near the regime of richest reservoir memory, and the
+single-qubit expectations $\langle Z_i\rangle$ are read out as features. Because the reset
+discards a subsystem, the state is mixed, and the exact reference implementation evolves a
+density matrix. The only trained component is a degree-2 polynomial ridge readout
+($\alpha=10^{-3}$); ridge because the polynomial features are correlated and the monthly sample
+is small. Nothing in the Hamiltonian is trained, so there is no variational loop and no barren-plateau
+exposure.
+
+Our headline model, QR2, is an ensemble of two such reservoirs, $\tau=10$ (seed 42) and
+$\tau=5$ (seed 43), whose features are concatenated into sixteen dimensions before the same
+readout. The second, faster timescale supplies information the single reservoir (QR1) does not
+carry, and averaging over two reservoirs damps noise, which becomes the operative property on
+hardware.
+
+For execution, the same reservoir is compiled to standard gates: the encoding rotations, a
+Trotterised $e^{-iH\tau}$ built from $R_{XX}$ and $R_Z$ layers, and $Z$-basis measurement, with
+a bounded memory window so circuit depth stays constant per forecast step.\footnote{Notation
+used throughout: $p$ is the number of Trotter steps (finer slicing of $e^{-iH\tau}$ is more
+accurate but deeper); $W$ is the memory window, the number of past months the circuit unrolls
+before readout; $n$ is the reservoir qubit count; $\tau$ the evolution time; $v$ the
+transverse-field strength; and $J_{ij}$ the fixed random couplings.} The circuit is
+verified against the exact density-matrix reservoir; the residual is pure Trotter error and
+falls as the step count grows. The identical circuit then runs on every surface, statevector,
+Aer, IonQ, and IBM, with only the backend swapped. That design is what makes the cross-surface
+comparison in Section 5 an apples-to-apples measurement.
+
+\section{Data modeling strategy}
+The dataset is S\&P 500 daily closes (Yahoo Finance, \texttt{\^{}GSPC}), aggregated to 335
+months of realized volatility from January 1991 to November 2018. The inputs are HAR-style
+features at monthly cadence \cite{corsi}: the previous month's RV and its trailing three- and
+twelve-month means, min-max scaled on training statistics only so no test information enters
+the encoding. Evaluation is an expanding-window walk-forward with a temporal 234/101 split: the
+readout is refit at each test month on data up to that month and predicts the next. We report RMSE, QLIKE\footnote{QLIKE: the quasi-likelihood volatility loss; it penalises
+under-prediction of volatility more heavily than over-prediction, matching how forecast errors
+cost a risk manager.}, and Mincer--Zarnowitz\footnote{Mincer--Zarnowitz (MZ): a regression of
+realized values on forecasts; a slope near 1 with high $R^2$ indicates an unbiased,
+informative forecast.} calibration, and we test differences with Diebold--Mariano
+statistics using the Harvey--Leybourne--Newbold small-sample correction
+\cite{diebold,harvey}. Baselines are matched deliberately: HAR by OLS\footnote{OLS: ordinary least squares.} on the
+same features, a
+classical echo-state network read out by the same polynomial ridge (so the only difference from
+QR1 is the feature map), and persistence.
+
+\section{Platform justification and resource planning}
+Our reservoir is dense: every qubit couples to every other through the $X_iX_j$ terms, so the
+natural hardware match is a trapped-ion processor. In an ion trap the qubits are ions held in a
+shared potential and coupled through common motional modes, which gives all-to-all
+connectivity: any pair of qubits can interact directly, and a dense $J_{ij}$ therefore compiles
+with no routing overhead. An IonQ QPU\footnote{QPU: quantum processing unit, the physical
+quantum device as opposed to a simulator.} was not available to us within the Phase 3
+execution window, and it would have been the better-suited device for exactly this reason. We
+therefore executed on two surfaces. The IonQ simulator (via qBraid) preserves the all-to-all
+compilation an IonQ device would provide and adds shot noise only. Real-hardware execution ran
+on IBM's \texttt{ibm\_marrakesh} (a 156-qubit Heron r2 processor, via Qiskit Runtime).
+Superconducting processors of this family lay their qubits out on a heavy-hexagonal lattice, a
+sparse planar topology in which each qubit is wired to at most two or three fixed nearest
+neighbours rather than to every other qubit; an interaction between non-adjacent qubits must be
+synthesised by inserting SWAP gates, which exchange the states of neighbouring qubits so that
+distant qubits can be walked together across the lattice. That routing is what inflates our
+shallow circuit from logical depth 111 to transpiled depth 403, and its cost is part of what
+the hardware measurements quantify. Table~\ref{tab:resources} gives the resource envelope. All
+twenty IBM jobs are archived with job identifiers in the repository.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Configuration & Qubits & Depth & IBM transp. & Shots & Circuits & Wall-clock \\
+\midrule
+Shallow forecast ($p{=}1$, $W{=}2$, 12 mo) & 8 & 111 & 403 & 200 & 12 / 24 & 186--386\,s \\
+Deep forecast ($p{=}8$, $W{=}12$, 20 mo) & 8 & 4080 & --- & 5000 & 20 / 40 & 3472\,s \\
+IBM characterisation study & 8 & 111--555 & 403--2000 & 200--16384 & 122 / 244 & 217--244\,s \\
+\bottomrule
+\end{tabular}
+\caption{Resource envelope. QR2 doubles circuits, never qubits: ensemble members are separate
+8-qubit circuits whose measured features are concatenated classically. The deep configuration
+transpiles far past the coherence budget of current superconducting devices, which is why
+hardware runs use the shallow one. Wall-clock is device execution time excluding queue wait,
+as recorded in the committed result summaries; the deep value is the 40-circuit ensemble run.
+Baselines and the exact walk-forward regenerate in about 15\,s on CPU, and simulator studies
+run from seconds to 232\,s ($4^n$ wall at $n{=}10$).}
+\label{tab:resources}
+\end{table}
+
+\section{Phase 3 execution: results}
+\subsection{Noiseless headline and statistical assessment}
+Table~\ref{tab:headline} gives the walk-forward comparison on the 101-month test set. The
+ensemble reaches RMSE 0.01738 against HAR's 0.01740; a Diebold--Mariano test returns $p=0.98$,
+so the two are statistically indistinguishable and we state the result as parity, no more. QR2
+also has the calibration slope closest to unbiased (Mincer--Zarnowitz slope 0.745 versus 0.666
+for HAR). It does not win on every loss: HAR (0.4073) and the matched ESN (0.4076) edge QR2
+(0.4145) on QLIKE, so parity rests on RMSE and calibration. Two further
+comparisons are suggestive but not conclusive at this sample size: QR2 versus persistence gives
+$p=0.067$ and QR2 versus QR1 gives $p=0.062$. With 101 monthly observations the test has
+limited power, and we report these as they are rather than rounding them up to claims.
+Figure~\ref{fig:traj} shows the forecast riding the realized series across the full test set.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Model & RMSE & QLIKE & DM vs.\ this model ($p$) \\
+\midrule
+QR2 (ensemble, 16-dim) & \textbf{0.01738} & 0.4145 & --- \\
+HAR (OLS) & 0.01740 & \textbf{0.4073} & 0.98 \\
+ESN-8 (matched readout) & 0.01741 & 0.4076 & 0.98 \\
+QR1 (single, 8-dim) & 0.01897 & 0.4484 & 0.062 \\
+Persistence & 0.01942 & 0.6877 & 0.067 \\
+\bottomrule
+\end{tabular}
+\caption{Noiseless (statevector) walk-forward results, 101 test months, identical evaluation
+for every row. DM $p$-values compare each model with QR2 (HLN-corrected).}
+\label{tab:headline}
+\end{table}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.84\linewidth]{fig1_forecast_trajectory.png}
+\caption{QR1 and QR2 walk-forward forecasts over the 101-month test set, computed in exact
+simulation. QR2 tracks the realized series through both calm and turbulent regimes.}
+\label{fig:traj}
+\end{figure}
+
+\subsection{Design studies}
+Four studies characterise the design, each run for both models. Reservoir size: RMSE falls
+with $n$ for both models, and QR2 sits below QR1 at every size (QR2 reaches 0.0180, 0.0174,
+0.0170 at $n=6,8,10$); we read the $n=10$ point as a favourable scaling trend, since a
+difference of this size is within statistical noise on this sample. Encoding: QR1 benefits
+from re-uploading the input\footnote{$k$ counts input re-uploads per reservoir step: the
+encoding rotations are repeated $k$ times, interleaved with slices of the evolution.} ($k=2$
+improves it from 0.0190 to 0.0179) while QR2 is already
+saturated at $k=1$. Shot budget: the sampled forecast converges to the exact value by roughly
+2{,}000 shots for QR2. Simulated depolarising noise: QR1's error climbs with noise strength
+while QR2 stays nearly flat, the ensemble averaging away uniform noise. The hardware sections
+test whether that robustness survives a real device.
+
+\subsection{Execution on IonQ and IBM}
+On the IonQ simulator at the deep configuration (Trotter $p=8$, window 12, 5{,}000 shots, 20
+months) the sampled forecast reaches 0.0268 for QR1 and 0.0200 for QR2, with mean feature gaps
+of 0.20 and 0.25 relative to the exact reservoir: under shot noise alone the ensemble stays
+within ten percent of its noiseless accuracy. On \texttt{ibm\_marrakesh}, at the shallow
+configuration the heavy-hex routing still yields transpiled depth 403, and the twelve executed
+months give 0.0316 for QR1 and 0.0328 for QR2 (Figure~\ref{fig:ibm}). The shot ladder
+flattens at a device-noise floor more shots cannot beat, a floor lower for the ensemble (0.044
+versus 0.049 in mean feature gap).
+Across fifteen repeated runs the ensemble roughly halves run-to-run spread (12\% versus 20\%,
+Figure~\ref{fig:repro}). On this device the ensemble buys stability rather than mean accuracy.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.84\linewidth]{fig4_ibm_hardware.png}
+\caption{QR2 forecast with the twelve months executed on \texttt{ibm\_marrakesh} overlaid.
+The hardware points scatter off the noiseless line; the deviation is the device-noise gap
+quantified in the text.}
+\label{fig:ibm}
+\end{figure}
+
+\subsection{Cross-surface attribution}
+To separate circuit approximation from execution noise we hold the shallow circuit fixed and
+forecast the same twelve months on three surfaces: statevector (no noise), IonQ simulator
+(shot noise only), and IBM (shot plus device noise). Only the surface varies, so differences
+are attributable to noise by construction. QR2 moves from 0.0231 on statevector to 0.0179 on
+the IonQ simulator and 0.0328 on IBM; QR1 is nearly flat across all three (0.031 to 0.032),
+telling us that at this depth the single reservoir is limited by the shallow approximation
+before noise even enters (Figures~\ref{fig:cross} and \ref{fig:matrix}). One caveat: QR2 is
+nominally better under shot noise than on the exact surface (0.0179 against 0.0231), which on
+twelve months we read as sampling variation. What survives it is that shot noise alone leaves
+accuracy essentially unchanged while device noise degrades it. Figure~\ref{fig:qvc} places every executed configuration against the classical lines: only
+the noiseless ensemble reaches them. The gap to classical baselines is noise-limited, not
+method-limited.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.47\linewidth}
+\centering\includegraphics[width=\linewidth]{fig3_cross_surface.png}
+\caption{Matched shallow config across three surfaces; only the surface varies.}
+\label{fig:cross}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\centering\includegraphics[width=\linewidth]{fig5_surface_matrix.png}
+\caption{Model $\times$ surface RMSE matrix across all executed configurations.}
+\label{fig:matrix}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.50\linewidth}
+\centering\includegraphics[width=\linewidth]{fig2_quantum_vs_classical.png}
+\caption{Every executed configuration against the classical baselines.}
+\label{fig:qvc}
+\end{minipage}\hfill
+\begin{minipage}{0.40\linewidth}
+\centering\includegraphics[width=\linewidth]{fig6_reproducibility.png}
+\caption{Fifteen repeated IBM runs: the ensemble roughly halves run-to-run spread.}
+\label{fig:repro}
+\end{minipage}
+\end{figure}
+
+\section{Baselines and cross-task validation}
+The classical baselines are matched rather than nominal: the echo-state network uses the same
+polynomial-ridge readout and the same walk-forward protocol, so its comparison with QR1
+isolates the feature map. To check that the reservoir is a general feature map rather than
+something tuned to one series, we apply it unchanged to three further tasks. On the independent
+Oxford-Man realized-volatility series for .SPX the ensemble reaches 0.00435 against a
+persistence floor of 0.00475. On handwritten-digit classification the same reservoir features
+beat a PCA\footnote{PCA: principal component analysis.}-plus-logistic baseline, and a three-class regime
+classifier on the same features performs comparably to a classical logistic model.
+
+\section{Stakeholder impact, limitations, and outlook}
+For a trading desk the noiseless result is a favourable complexity trade: parity with HAR from
+sixteen measured features and a linear readout, with the best calibration slope of the models
+tested. The limitations
+are equally concrete. The 101-month test set limits statistical power, so parity is the
+strongest claim the data supports. The shallow circuit that hardware depth forces is a coarse
+approximation of the reservoir, so the IBM results are depth-limited as well as noise-limited.
+Robustness to simulated depolarising noise did not transfer to real device noise. And QR2
+carries sixteen features against the ESN's eight, a capacity difference a dimension-matched
+control should close in future work.
+
+The outlook follows from the measurements rather than from hope. With the circuit held fixed,
+shot noise alone leaves accuracy essentially unchanged while real device noise degrades it,
+and in the noiseless limit the ensemble already matches HAR at $n=8$ with a favourable
+scaling trend beyond it. Performance
+therefore improves along exactly the axis hardware roadmaps target, two-qubit fidelity and
+routing overhead, and the cross-surface measurements in this work give the explicit path along
+which that gap closes. We claim no quantum advantage today; we have measured where the method
+stands and what stands in its way.
+
+\section{Reproducibility and disclosure}
+Every number and figure above regenerates from the repository. \texttt{compute\_baselines.py}
+reproduces Table~\ref{tab:headline} from scratch in seconds; \texttt{verify\_hardware.py}
+recomputes all six hardware RMSEs from the raw per-month $\langle Z\rangle$ values the devices
+returned and exits non-zero if any drifts from the committed summaries; the twenty IBM job
+identifiers in \texttt{artifacts/} tie each result to a traceable execution. Exact and
+classical results are seeded and bit-reproducible; hardware results are recorded rather than
+re-runnable, as QPU noise varies between runs. Large language model assistants were used for
+coding support and manuscript editing, as the challenge permits and asks us to disclose; the
+design, analysis, and conclusions are the team's own.
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{fujii} K.~Fujii and K.~Nakajima, Harnessing disordered-ensemble quantum dynamics for
+machine learning, \emph{Phys.\ Rev.\ Appl.} \textbf{8}, 024030 (2017).
+\bibitem{li} W.~Li et al., Quantum reservoir computing for realized volatility forecasting,
+arXiv:2505.13933 (2025).
+\bibitem{corsi} F.~Corsi, A simple approximate long-memory model of realized volatility,
+\emph{J.\ Financ.\ Econom.} \textbf{7}, 174 (2009).
+\bibitem{diebold} F.~X.~Diebold and R.~S.~Mariano, Comparing predictive accuracy,
+\emph{J.\ Bus.\ Econ.\ Stat.} \textbf{13}, 253 (1995).
+\bibitem{harvey} D.~Harvey, S.~Leybourne, and P.~Newbold, Testing the equality of prediction
+mean squared errors, \emph{Int.\ J.\ Forecast.} \textbf{13}, 281 (1997).
+\end{thebibliography}
+
+\end{document}

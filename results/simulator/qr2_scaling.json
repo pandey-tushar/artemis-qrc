@@ -1,0 +1,25 @@
+{
+  "n=6": {
+    "n_total": 6,
+    "RMSE_mean": 0.017953561695707512,
+    "QLIKE_mean": 0.41383254134368447,
+    "wall_s": 0.42519617080688477,
+    "protocol": "exact ensemble walk-forward"
+  },
+  "n=8": {
+    "n_total": 8,
+    "RMSE_mean": 0.017383573820055558,
+    "QLIKE_mean": 0.4145087043577051,
+    "wall_s": 5.026093244552612,
+    "protocol": "exact ensemble walk-forward"
+  },
+  "n=10": {
+    "n_total": 10,
+    "RMSE_mean": 0.0169814441710131,
+    "QLIKE_mean": 0.3710602700433549,
+    "wall_s": 232.0640799999237,
+    "protocol": "exact ensemble walk-forward"
+  },
+  "_note": "exact ensemble; n=6,8,10 (n=12 omitted: 4^n memory)",
+  "_model": "QR2 (ensemble tau=10 s42 + tau=5 s43)"
+}

@@ -1,0 +1,12 @@
+{
+  "regime": "shallow_t1_w2_noreset",
+  "surface": "statevector",
+  "n_months": 12,
+  "note": "statevector = noiseless reference for the cross-surface comparison; 12mo-blended RMSE",
+  "QR1": {
+    "RMSE_12mo_blended": 0.03225
+  },
+  "QR2": {
+    "RMSE_12mo_blended": 0.02312
+  }
+}

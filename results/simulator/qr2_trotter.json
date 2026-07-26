@@ -1,0 +1,38 @@
+{
+  "exact": {
+    "RMSE": 0.017383573820055558,
+    "QLIKE": 0.4145087043577051
+  },
+  "trotter": {
+    "1": {
+      "trotter_steps": 1,
+      "RMSE": 0.018990248423029443,
+      "QLIKE": 0.44768521209504547,
+      "mean_feature_gap": 0.2658,
+      "wall_s": 19.84540295600891
+    },
+    "2": {
+      "trotter_steps": 2,
+      "RMSE": 0.019415238641598286,
+      "QLIKE": 0.6367007011762165,
+      "mean_feature_gap": 0.2474,
+      "wall_s": 36.58502411842346
+    },
+    "4": {
+      "trotter_steps": 4,
+      "RMSE": 0.018189043411710924,
+      "QLIKE": 0.4718098444497617,
+      "mean_feature_gap": 0.2483,
+      "wall_s": 72.62385535240173
+    },
+    "8": {
+      "trotter_steps": 8,
+      "RMSE": 0.017906315845763233,
+      "QLIKE": 0.4341866548746697,
+      "mean_feature_gap": 0.2302,
+      "wall_s": 145.21643447875977
+    }
+  },
+  "_note": "step=6 test subset; trotter_levels=[1,2,4,8]",
+  "_model": "QR2 (ensemble tau=10 s42 + tau=5 s43)"
+}

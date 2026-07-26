@@ -1,0 +1,18 @@
+{
+  "task": "digit_classification",
+  "dataset": "sklearn_digits_8x8",
+  "n_input_qubits": 6,
+  "n_hidden": 0,
+  "n_total_qubits": 6,
+  "n_train": 800,
+  "n_test": 400,
+  "ensemble_reservoirs": 3,
+  "readout_C": 0.5,
+  "method_note": "seed-ensemble of frozen reservoirs + validation-tuned logistic penalty; ensembling is the dominant lever (classical feature widening, not a change to quantum dynamics)",
+  "accuracy": {
+    "qrc": 0.885,
+    "pca_logistic_baseline": 0.865
+  },
+  "qrc_macro_f1": 0.8837662113940625,
+  "wall_s": 2.40861177444458
+}

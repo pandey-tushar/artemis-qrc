@@ -1,0 +1,16 @@
+{
+  "backend": "ibm:ibm_marrakesh",
+  "npoints": 1,
+  "shots": 200,
+  "trotter_steps": 1,
+  "window": 2,
+  "no_reset": true,
+  "transpiled_depth": 359,
+  "test_months": [
+    "2018-11-30 00:00:00"
+  ],
+  "points_completed": 1,
+  "mean_feature_gap_vs_exact": 0.182,
+  "RMSE_with_hw_points": 0.0194,
+  "RMSE_exact": 0.01897
+}

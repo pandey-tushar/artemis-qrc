@@ -1,0 +1,36 @@
+{
+  "trotter": [
+    {
+      "reps": 1,
+      "max_err": 0.4831732169384721,
+      "mean_err": 0.10452368271770944,
+      "two_qubit_gates_per_step": 28
+    },
+    {
+      "reps": 2,
+      "max_err": 0.44950162535202187,
+      "mean_err": 0.09305494598605371,
+      "two_qubit_gates_per_step": 56
+    },
+    {
+      "reps": 3,
+      "max_err": 0.3893238677312285,
+      "mean_err": 0.09733095118330964,
+      "two_qubit_gates_per_step": 84
+    },
+    {
+      "reps": 4,
+      "max_err": 0.43325809226385215,
+      "mean_err": 0.09442535993282493,
+      "two_qubit_gates_per_step": 112
+    },
+    {
+      "reps": 6,
+      "max_err": 0.3696364181113001,
+      "mean_err": 0.10032994988001045,
+      "two_qubit_gates_per_step": 168
+    }
+  ],
+  "recommended_reps": 6,
+  "note": "2nd-order Suzuki; W=6; feature error vs exact HamiltonianGate"
+}

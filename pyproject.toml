@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "artemis-qrc"
+version = "1.0.0"
+description = "Quantum Reservoir Computing for realized-volatility forecasting (GIC 2026, Team Artemis)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<2.5", "scipy>=1.10", "pandas>=2.0",
+    "scikit-learn>=1.3", "matplotlib>=3.7",
+    "qiskit>=2.0", "qiskit-aer>=0.15", "qbraid[ionq]>=0.11.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

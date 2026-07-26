@@ -1,0 +1,31 @@
+{
+  "backend": "ionq_sim",
+  "model": "QR1",
+  "ensemble": false,
+  "npoints": 12,
+  "shots": 200,
+  "trotter_steps": 1,
+  "window": 2,
+  "circuit_depth": 111,
+  "feat_dim": 8,
+  "test_months": [
+    "2017-12-31",
+    "2018-01-31",
+    "2018-02-28",
+    "2018-03-31",
+    "2018-04-30",
+    "2018-05-31",
+    "2018-06-30",
+    "2018-07-31",
+    "2018-08-31",
+    "2018-09-30",
+    "2018-10-31",
+    "2018-11-30"
+  ],
+  "points_completed": 12,
+  "points_missing": 0,
+  "wall_s_this_run": 194.1644172668457,
+  "mean_feature_gap_vs_exact": 0.17817122239431585,
+  "RMSE_with_hw_points": 0.03098196885323927,
+  "RMSE_exact": 0.018969082068779092
+}

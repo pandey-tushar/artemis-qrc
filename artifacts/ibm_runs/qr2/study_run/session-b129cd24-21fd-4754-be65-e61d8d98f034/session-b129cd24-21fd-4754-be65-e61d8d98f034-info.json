@@ -1,0 +1,32 @@
+{
+  "id": "b129cd24-21fd-4754-be65-e61d8d98f034",
+  "backend_name": "ibm_marrakesh",
+  "started_at": "2026-07-26T01:39:15.194Z",
+  "activated_at": "2026-07-26T01:39:15.194Z",
+  "closed_at": "2026-07-26T01:42:42.16Z",
+  "last_job_started": "2026-07-26T01:41:35.411Z",
+  "last_job_completed": "2026-07-26T01:42:42.107Z",
+  "interactive_ttl": 1,
+  "max_ttl": 600,
+  "active_ttl": 600,
+  "state": "closed",
+  "state_reason": "session_closed_early",
+  "accepting_jobs": false,
+  "mode": "batch",
+  "user_id": "IBMid-695001PO5D",
+  "timestamps": [
+    {
+      "status": "open",
+      "timestamp": "2026-07-26T01:39:05.704Z"
+    },
+    {
+      "status": "active",
+      "timestamp": "2026-07-26T01:39:15.194Z"
+    },
+    {
+      "status": "closed",
+      "timestamp": "2026-07-26T01:42:42.16Z"
+    }
+  ],
+  "elapsed_time": 154
+}

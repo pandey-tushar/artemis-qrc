@@ -1,0 +1,75 @@
+{
+  "__type__": "PrimitiveResult",
+  "__value__": {
+    "pub_results": [
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCrgmTvHdffaCxLH57h8dnWw6BiQLtFdd3VRxe0CvidJrlzIHU/Xe44pm1ObXFDVOU1l2dWiJzvMcz6Vfbwu4fax/Yt65+/t3jIdeMvy/dftR86HXol7GX4Hz4/eyOScpXFqp96ww5sJgn8bR0CpPiuSUJyabJz+LCvsYXXpjqp8Lxfsvv/KfljxcLaQW6cEne4l23LEjtwzFWdldLvwfbEtlS5+q0XfUuff5uTmeVUE/1n0IW1plODTMtcpQfspw6V6156WGXud7MPax7XL9LnF6wRAoA9EF9Lw=="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      }
+    ],
+    "metadata": {
+      "execution": {
+        "execution_spans": {
+          "__type__": "ExecutionSpans",
+          "__value__": {
+            "spans": [
+              {
+                "__type__": "DoubleSliceSpan",
+                "__value__": {
+                  "start": {
+                    "__type__": "datetime",
+                    "__value__": "2026-07-25T21:23:54.207039"
+                  },
+                  "stop": {
+                    "__type__": "datetime",
+                    "__value__": "2026-07-25T21:23:55.357417"
+                  },
+                  "data_slices": {
+                    "0": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "version": 2
+    }
+  }
+}

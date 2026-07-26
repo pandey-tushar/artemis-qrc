@@ -1,0 +1,43 @@
+{
+  "_note": "Classical baselines and statevector-exact reservoir, 101-month test set. ESN uses the same polynomial-ridge readout as QRC (matched-readout comparison).",
+  "statevector_deep": {
+    "QR1": {
+      "RMSE": 0.01897,
+      "QLIKE": 0.4484
+    },
+    "QR2": {
+      "RMSE": 0.01738,
+      "QLIKE": 0.4145
+    }
+  },
+  "classical": {
+    "HAR": {
+      "RMSE": 0.0174,
+      "QLIKE": 0.4073,
+      "MZ_slope": 0.666,
+      "MZ_R2": 0.253
+    },
+    "ESN-8": {
+      "RMSE": 0.01741,
+      "QLIKE": 0.4076,
+      "MZ_slope": 0.687,
+      "MZ_R2": 0.238
+    },
+    "Persistence": {
+      "RMSE": 0.01942,
+      "QLIKE": 0.6877,
+      "MZ_slope": 0.49,
+      "MZ_R2": 0.248
+    }
+  },
+  "quantum_calibration": {
+    "QR2": {
+      "MZ_slope": 0.745,
+      "MZ_R2": 0.208
+    },
+    "QR1": {
+      "MZ_slope": 0.577,
+      "MZ_R2": 0.116
+    }
+  }
+}

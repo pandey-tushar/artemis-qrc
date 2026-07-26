@@ -1,0 +1,23 @@
+{
+  "backend": "ibm:ibm_marrakesh",
+  "shots": 200,
+  "window": 2,
+  "wall_s": 635.8,
+  "tier2_depth": [
+    {
+      "trotter_p": 1,
+      "transpiled_depth": 434,
+      "gap_vs_exact": 0.0631
+    },
+    {
+      "trotter_p": 2,
+      "transpiled_depth": 753,
+      "gap_vs_exact": 0.0777
+    },
+    {
+      "trotter_p": 3,
+      "transpiled_depth": 1067,
+      "gap_vs_exact": 0.0754
+    }
+  ]
+}

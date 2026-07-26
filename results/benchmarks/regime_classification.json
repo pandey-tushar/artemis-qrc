@@ -1,0 +1,15 @@
+{
+  "task": "volatility_regime_classification",
+  "quantile": 0.67,
+  "threshold": 0.0484393237052802,
+  "n_test": 101,
+  "accuracy": {
+    "qrc": 0.7920792079207921,
+    "har_logistic": 0.8613861386138614,
+    "majority_floor": 0.7920792079207921
+  },
+  "macro_f1": {
+    "qrc": 0.43243243243243246,
+    "har_logistic": 0.6111111111111112
+  }
+}

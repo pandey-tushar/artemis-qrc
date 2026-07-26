@@ -1,0 +1,13 @@
+{
+  "task": "oxford_man_robustness",
+  "data_source": "oxford_man:.SPX rv5",
+  "n_months": 254,
+  "n_test": 77,
+  "QR2": {
+    "RMSE": 0.004346731408826596,
+    "QLIKE": 0.6335909837532313,
+    "MZ_slope": 0.6277785931294563,
+    "MZ_r2": 0.11062483718069904
+  },
+  "persistence_RMSE": 0.004750795514529388
+}

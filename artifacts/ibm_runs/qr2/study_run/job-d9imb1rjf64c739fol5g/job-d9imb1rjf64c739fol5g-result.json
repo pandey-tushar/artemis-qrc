@@ -1,0 +1,444 @@
+{
+  "__type__": "PrimitiveResult",
+  "__value__": {
+    "pub_results": [
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCLqW9rEcyP6bfmb565vkLtmrFj6Yuq9g7wWHuGT+zIvk7CtctIt84zYm6EPeKVXE1k/T2B29YuSyuS0uf1Phpf2jxuhT9e1tnyL0wf8q5sj/XS+rODucjlqri85edTprJqjMzhJXD1Vdd/curnP6ZR+vE+Q0YJi/c8a5xeVXPgeO7a5iWro7/0VIgwJX6Kd9kzoEDhy0rU+ZteTuzc59wiS3bhiNKQjOftqrt6bxldqXl5QnWXVVq+g3xkb4PjjKdZg/ZNmHh+Tkuf8/89J6tzCB3OiwLAH6qfT0="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCrpk8eaLSEx5t+xTRcSXgU7GJsMZ8i1/N21da3l3f+rz52EeHmN7/wodzwoQ+W8XE8Dd9LAuUnsxazL7hyF+XXa2f9zo3X1E82OjR8P7ML5ZEntVmaVY5lZosXC8TNFxTOUzVT8y2OPIiZ7W2ir3HKzWXHf6lORXfaxsOxP7lnBb4t0FgTQGn0B2ll4KZb9MMKlxlGk5JOkoI1M9u3PmkT3se35tF7jkOK+qevz8pnLHuQOwR1tym3PUWPpzdJidbYjZPTWD1m9i699OFLc+Ye5amAADDnHrp"
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCLokI0WsCIjmpi9fw/FAw3eKldvEe+/MDa6wZniZotzV6OczlYtVrSGWTu/rQRvTP4SmTWabO+rwiltVSbF76i67nzZMdDlx5MXPSzddyQTcO3vOM35nKMb3u/tPqund2Unz7TzecP/pD43lDVcJOwZZTXnGlkT5/VYNjA4yuPjipvD+YydYua+VMf/PW33o7WHklKh7OXaspZJV95NMC128zY9+k/mV9nW6syXrgo8yC9aqCn57Ynt6o+SDeXir72eFb7J0Ptc82y118uX+9xfazzy4BAIHnfuU="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCLt2JO+c1xoscUMnpPnrU5KvY/ONf6uY98RWY0B3vfPZf2h/3QxnvXKd8jIgND/zkcEdj79cfDI+lquW5GZTua8y7FLd9zlXbov63jA9XShRJsbQcq5fezfk2Jf1O+vTkVDXbK1w3ma/c3RrT1LBN4NKq12kTv+kqGN2eF/Prn3SIzM2KJ6lCDktdel7oMkxxfndYWdT1fOvWxRcvHNj8YJbi8wTeCu+khm9nYt7ovlu4lCcoRqDly6p7nKr9Oo2x8ZfTLFg07lvNFJr0bNvmeI3YVX8AIUGAcw=="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCrlM3UitcLx78vuDflkSOG9U7T95azuiyI2VH7ttaVtYtrG965+w9+Jvl/9rd1lxJQQ1q6vsVqksknj8yk/6R+nKryBFhj2vsn1g3J1mZeG/Wvrpxk9Y+N5+tK/Vu19y4cGKNp4HKFfW6mbUVNocm7zqwK9p19meraWd3Wwb7Ct2PnqClHz1TiFVH4SJXndOU/7zTInlLKy+y7z1p/6Xz1K6ztkfkrQ2PtnO5pb79LH37ZIPELqWowzYKUht/WuV+K58x4cjXc59Y+lLjt32yCV9aZ/AbADQEgFo="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCLs6bV2cvsZVo/FsxU+f6hIQFBx8wTf5fsIX5OmdChemvR090iqKili7IMhF90holqTh1aSrrSh1/88/fGyc4PL4UG6ocq9nQuyd5xdWCgAy7vT+Etm8W3bdj6aWKNQcNtsZPTBVYGnv1moLFlE0f14nNOj15o9Cn5q+/BLMadDjvOUjOcOWYm9b352uIjcfFo+ufztpsxrC29FHKg7Adzh45D5KyMv9wnpu4xevJqn8C3WnL1+wzNu02myyQ6XKxe/Im1uUSBu/eHYjRY1jpYabx5iI7AAzGgGk="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCrjLGpSvNrRN6ZL41b1GIi9L1+7VeiS1P4+syzlN7lOwTV1qpP2WtUz1T9OmtQu9anbWlt3oNtmlEfuG+sNLj0NbYxd6/534R2hEXayjQEezQprPFVc56dpxEqtKPKjnxjRasXGbBe7fU2EXEXHppt1NRdmbo5AO7vzC9bpopsPBtwFlppbCZwhEBBhtehvqXGEn3zVrOELk7eG/sgydnTBtZelNnmjl+ZeJnf+NkMO0PC+uNtkeuM5+tc6+OUtCzOMg7uSrs7oXozcZB2ldYnUPiAVlSdL0="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCrskvKqWWxyglFr59+Gqyl79XvIF27L2Vt64ZRM/5Vh5k6y3w9uT5WueQrqvxfst5KrIWyAgrmB2cKfi+4pVL6oGkQ5e8J5Q+DlQJnbhQPe3//fTucl2O9w9m3mU+kFFxL0YzpTnqy+wHf7783ST84QlrzN+W/LiVMiFWP65MmTfX9fmxmGvvXmwJ38Qb9Pfwgxtrvp+MsTj9+fxRv775527oLVkR39Td5KM8M3WWWoHT8ffpM89rPZkfePJNWb7kM66rxb33blc2cIjG3JKPXVlpduUoAHbxh1o="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCrill9pWZ9R2n4m/537lw1IDlv6XGn9k9aUuFLK5feTpT5uQUewaGdTppFn+lYsWWLV1xMGpxmvf8WRkG6ie1Vq/kXbllu7DshaVlCQ3l1VzTXp5jmHfSfOnj5pcOhR/PrgnnYj3CMWtNXr+6X+si1g1OWtJxjmadFw/ssBeJurS0uqXQ5/8595mszZx9S+dPP7ph/i1pv3/NTvrrQl1KnLew8bBs1WSYNfXgk+qfFu0aggdcC6I1Ms9YBYpd9t75/R5rxO9+ucfPO+L1pq79k7XxezgA7BN8HA=="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      },
+      {
+        "__type__": "SamplerPubResult",
+        "__value__": {
+          "data": {
+            "__type__": "DataBin",
+            "__value__": {
+              "field_names": [
+                "meas"
+              ],
+              "field_types": [
+                "<class 'qiskit.primitives.containers.bit_array.BitArray'>"
+              ],
+              "shape": [],
+              "fields": {
+                "meas": {
+                  "__type__": "BitArray",
+                  "__value__": {
+                    "array": {
+                      "__type__": "ndarray",
+                      "__value__": "eJyb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBgY6CoaaOgq1CmQCrrclv5JK3omkhh05GhneffToJON18x1DYyczftW+Nac0RWPmXMc18YWrXI/p7nBe9ubGQb7EEB+ReVGzvb++rVljwSC94VK626q6AgkpxYiGc/9lUve+TRJsEOG2/K96QPBR4uSY6+dPnBN/cuYuj0kT88qnDxprjsz/eKWkXyEm4dV0oU2Z6wWfcTekVs/8uWdSxTyG+GuzUkI7JhZL3Enp3eNy8m1NU860ezF3uBXSDRtlu8wnSn4/krSSlUPqN+vaPYfe79e3aQtxv5DuOn/3Zx4AmBh/ew=="
+                    },
+                    "num_bits": 8
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "circuit_metadata": {}
+          }
+        }
+      }
+    ],
+    "metadata": {
+      "execution": {
+        "execution_spans": {
+          "__type__": "ExecutionSpans",
+          "__value__": {
+            "spans": [
+              {
+                "__type__": "DoubleSliceSpan",
+                "__value__": {
+                  "start": {
+                    "__type__": "datetime",
+                    "__value__": "2026-07-26T01:40:26.603030"
+                  },
+                  "stop": {
+                    "__type__": "datetime",
+                    "__value__": "2026-07-26T01:40:28.239901"
+                  },
+                  "data_slices": {
+                    "0": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "1": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "2": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "3": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "4": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "5": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "6": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "7": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "8": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ],
+                    "9": [
+                      [
+                        200
+                      ],
+                      0,
+                      1,
+                      0,
+                      200
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "version": 2
+    }
+  }
+}

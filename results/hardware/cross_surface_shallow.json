@@ -1,0 +1,23 @@
+{
+  "regime": "shallow_t1_w2_noreset_12mo_200shots",
+  "description": "Cross-surface forecast comparison at matched shallow config (only variable = execution surface)",
+  "surfaces": {
+    "statevector": {
+      "noise": "none (exact)",
+      "QR1": 0.03225,
+      "QR2": 0.02312
+    },
+    "ionq_sim": {
+      "noise": "shot noise only",
+      "QR1": 0.03098,
+      "QR2": 0.01786,
+      "QR1_feat_gap": 0.178,
+      "QR2_feat_gap": 0.203
+    },
+    "ibm_qpu": {
+      "noise": "shot + device",
+      "QR1": 0.03155,
+      "QR2": 0.03279
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "backend": "ionq_sim",
+ "points": 20,
+ "shots": 5000,
+ "trotter_steps": 8,
+ "circuit_depth": 4080,
+ "mean_feature_gap_vs_exact": 0.2,
+ "gap_trotter_component": 0.216,
+ "gap_shot_component": 0.062,
+ "gap_uniform_std": 0.019,
+ "RMSE_with_hw_points": 0.02682,
+ "RMSE_exact": 0.01897,
+ "test_window": "2017-04 to 2018-11"
+}

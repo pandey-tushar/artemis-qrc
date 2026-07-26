@@ -1,0 +1,17 @@
+{
+  "backend": "ionq_sim",
+  "npoints": 4,
+  "shots": 2000,
+  "trotter_steps": 4,
+  "circuit_depth": 2064,
+  "wall_s": 372.9147319793701,
+  "mean_feature_gap_vs_exact": 0.2225890064543272,
+  "RMSE_with_hw_points": 0.020741825680715375,
+  "RMSE_exact": 0.018969082068779092,
+  "test_months": [
+    "2018-08-31",
+    "2018-09-30",
+    "2018-10-31",
+    "2018-11-30"
+  ]
+}
