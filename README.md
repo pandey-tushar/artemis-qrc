@@ -43,6 +43,8 @@ in this README is verified on your machine.
 
 ## Demo app (optional)
 
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://artemis-qrc.streamlit.app/)
+
 An interactive Streamlit companion to the repository: browse the cross-surface results, the
 design studies, and all 51 figures; rerun the headline table and the raw-output hardware
 verification live from buttons; and drive the exact reservoir with sliders (evolution time,
