@@ -101,7 +101,12 @@ with tab_over:
             c1.metric("QR2 exact", f"{b['statevector_deep']['QR2']['RMSE']:.4f}")
             c2.metric("HAR classical", f"{b['classical']['HAR']['RMSE']:.4f}")
             ibm = R("hardware/ibm/ibm_marrakesh_qr2_run_np12_s200_t1_w2_summary.json")
-            c3.metric("QR2 on IBM", f"{ibm['RMSE_with_hw_points']:.4f}", delta="+88% vs HAR",
+            # Computed from the run summary rather than hardcoded, and referenced against the
+            # same run with exact features, which is what isolates the device-noise gap. HAR is
+            # a different model on a different footing; it is the wrong denominator here.
+            c3.metric("QR2 on IBM", f"{ibm['RMSE_with_hw_points']:.4f}",
+                      delta=f"{100 * (ibm['RMSE_with_hw_points'] / ibm['RMSE_exact'] - 1):+.0f}%"
+                            " vs exact features",
                       delta_color="inverse")
             c4.metric("Ensemble run spread", "12%", delta="QR1: 20%", delta_color="off")
     with right:
@@ -141,40 +146,93 @@ with tab_explore:
 
     st.divider()
     st.subheader("Design studies, QR1 against QR2")
-    study = st.selectbox("Study", ["scaling", "encoding", "shots", "noise"])
-    q1d = R(f"simulator/{study}.json")
-    q2d = R(f"simulator/qr2_{study}.json")
-    fig, ax = plt.subplots(figsize=(5.6, 3.2))
-    for d, col, lab, mk in [(q1d, QR1C, "QR1", "o"), (q2d, QR2C, "QR2", "s")]:
+
+    # How each committed study was evaluated, read off the scripts that wrote the JSONs
+    # (experiments/studies/). The shots and noise sweeps subsample the test months on a
+    # different stride for QR1 and QR2, so within those two panels the vertical gap between
+    # the curves is not a like-for-like model comparison and must not be read as one.
+    PROTOCOL = {
+        "scaling":  ("reservoir size n", None,
+                     "full walk-forward, exact, mean of seeds 42 and 7",
+                     "full walk-forward, exact ensemble", True),
+        "encoding": ("re-upload depth k", None,
+                     "full walk-forward, exact", "full walk-forward, exact ensemble", True),
+        "shots":    ("shots", "log",
+                     "every 3rd test month", "every 6th test month", False),
+        "noise":    ("depolarising noise level", None,
+                     "every 4th test month", "every 6th test month", False),
+    }
+
+    def series(d, study):
+        """(x values, y values, tick labels or None) for one model's study JSON."""
         if not d:
-            continue
+            return None
         if study == "scaling":
             ks = sorted(int(k.split("=")[1]) for k in d if k.startswith("n="))
-            ax.plot(ks, [d[f"n={k}"]["RMSE_mean"] for k in ks], mk + "-", color=col, lw=2,
-                    ms=7, mfc="white", mec=col, mew=2, label=lab)
-            ax.set_xlabel("reservoir size n")
-        elif study == "encoding":
+            return ks, [d[f"n={k}"]["RMSE_mean"] for k in ks], None
+        if study == "encoding":
             ks = sorted(int(k.split("=")[1]) for k in d if k.startswith("k="))
-            ax.plot(ks, [d[f"k={k}"]["RMSE"] for k in ks], mk + "-", color=col, lw=2,
-                    ms=7, mfc="white", mec=col, mew=2, label=lab)
-            ax.set_xlabel("re-upload depth k")
-        elif study == "shots" and "shots" in d:
+            return ks, [d[f"k={k}"]["RMSE"] for k in ks], None
+        if study == "shots" and "shots" in d:
             shs = sorted(int(k) for k in d["shots"])
-            ax.plot(shs, [d["shots"][str(s)]["RMSE"] for s in shs], mk + "-", color=col,
-                    lw=2, ms=7, mfc="white", mec=col, mew=2, label=lab)
-            ax.set_xscale("log")
-            ax.set_xlabel("shots")
-        elif study == "noise" and "noise" in d:
+            return shs, [d["shots"][str(s)]["RMSE"] for s in shs], None
+        if study == "noise" and "noise" in d:
             lv = ["low", "mid", "high"]
-            ax.plot(range(3), [d["noise"][l]["RMSE"] for l in lv], mk + "-", color=col,
-                    lw=2, ms=7, mfc="white", mec=col, mew=2, label=lab)
-            ax.set_xticks(range(3))
-            ax.set_xticklabels(lv)
-            ax.set_xlabel("depolarising noise level")
+            return list(range(3)), [d["noise"][l]["RMSE"] for l in lv], lv
+        return None
+
+    study = st.selectbox("Study", list(PROTOCOL))
+    xlab, xscale, q1p, q2p, matched = PROTOCOL[study]
+    fig, ax = plt.subplots(figsize=(5.6, 3.2))
+    partial, allx = [], set()
+    for d, col, lab, mk in [(R(f"simulator/{study}.json"), QR1C, "QR1", "o"),
+                            (R(f"simulator/qr2_{study}.json"), QR2C, "QR2", "s")]:
+        s = series(d, study)
+        if not s:
+            continue
+        xs, ys, ticks = s
+        if len(xs) < 2:
+            # A single measured setting is not a curve. Draw it as a lone marker so the panel
+            # cannot be misread as a trend, and say so below the figure. The study scripts
+            # write their JSON incrementally, so an interrupted sweep lands here.
+            ax.plot(xs, ys, mk, color=col, ms=9, mfc="white", mec=col, mew=2,
+                    label=f"{lab} (1 setting only)")
+            partial.append(f"{lab} has one committed point for this study; the marker is the "
+                           "whole series, not a truncated line. Re-run the matching script "
+                           "under experiments/studies/ to fill in the rest.")
+        else:
+            ax.plot(xs, ys, mk + "-", color=col, lw=2, ms=7, mfc="white", mec=col, mew=2,
+                    label=lab)
+        if study in ("shots", "noise"):
+            # The sweep alone hides the effect these two studies are about: both curves are
+            # nearly flat across the swept range, and what moves is the step off the noiseless
+            # value. Draw that value so the panel shows the comparison it is claiming.
+            ref = d.get("exact") or d.get("exact_infinite_shots") or d.get("noiseless")
+            if ref:
+                ax.axhline(ref["RMSE"], color=col, ls="--", lw=1, alpha=0.8)
+        allx.update(xs)
+        if ticks:
+            ax.set_xticks(xs)
+            ax.set_xticklabels(ticks)
+    if study in ("scaling", "encoding"):
+        ax.set_xticks(sorted(allx))  # n and k are integers; no half-qubit sizes on the axis
+    ax.set_xlabel(xlab)
+    if xscale:
+        ax.set_xscale(xscale)
     ax.set_ylabel("RMSE")
     _clean(ax)
     ax.legend(fontsize=9)
     st.pyplot(fig, use_container_width=False)
+    st.caption(
+        f"Evaluation protocol, QR1: {q1p}. QR2: {q2p}. " +
+        ("Matched, so the two curves are directly comparable."
+         if matched else
+         "**Not matched**: the two models are scored on different subsets of the test months, "
+         "so read each curve's own trend and not the vertical gap between them.") +
+        (" Dashed lines mark each model's noiseless, infinite-shot RMSE."
+         if study in ("shots", "noise") else ""))
+    for msg in partial:
+        st.warning(msg)
 
     st.divider()
     st.subheader("Figure gallery")
