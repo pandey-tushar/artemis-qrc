@@ -203,6 +203,13 @@ with tab_explore:
         else:
             ax.plot(xs, ys, mk + "-", color=col, lw=2, ms=7, mfc="white", mec=col, mew=2,
                     label=lab)
+        if study in ("shots", "noise"):
+            # The sweep alone hides the effect these two studies are about: both curves are
+            # nearly flat across the swept range, and what moves is the step off the noiseless
+            # value. Draw that value so the panel shows the comparison it is claiming.
+            ref = d.get("exact") or d.get("exact_infinite_shots") or d.get("noiseless")
+            if ref:
+                ax.axhline(ref["RMSE"], color=col, ls="--", lw=1, alpha=0.8)
         allx.update(xs)
         if ticks:
             ax.set_xticks(xs)
@@ -221,7 +228,9 @@ with tab_explore:
         ("Matched, so the two curves are directly comparable."
          if matched else
          "**Not matched**: the two models are scored on different subsets of the test months, "
-         "so read each curve's own trend and not the vertical gap between them."))
+         "so read each curve's own trend and not the vertical gap between them.") +
+        (" Dashed lines mark each model's noiseless, infinite-shot RMSE."
+         if study in ("shots", "noise") else ""))
     for msg in partial:
         st.warning(msg)
 
