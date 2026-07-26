@@ -6,7 +6,7 @@ by Team Artemis.
 
 The short version: in exact simulation the reservoir matches HAR and an echo-state network
 (RMSE **0.0174**). On IBM hardware it does not, because device noise at the depths we can run
-inflates the error by nearly 90%. We report that gap instead of hiding it. There is no quantum
+inflates the error by nearly 90%. We report that. There is no quantum
 advantage here, and the point of the repository is to let you check that claim yourself, from
 exact simulation all the way to the raw output of a real QPU.
 
